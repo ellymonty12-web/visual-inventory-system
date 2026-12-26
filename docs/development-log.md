@@ -131,3 +131,64 @@ Stable, independently testable application versions will be prioritized for week
 ### Result
 
 Database requirements have been refined and a preliminary nine-table architecture has been established. SQL implementation and testing remain pending.
+
+## Sprint 7 — Normalized Database Implementation
+
+**Related issue:** #92
+
+### Objective
+
+Implement a normalized SQLite database supporting expandable merchandise categories, shared artwork, independent product colors, and size-dependent pricing.
+
+### Files Added
+
+- backend/schema.sql
+- backend/inventory_database.py
+- tests/test_database.py
+
+### Implementation
+
+Implemented nine relational tables, initial merchandise configuration, schema versioning, reusable database connections, automatic stock timestamps, and database integrity constraints.
+
+The normalized database was isolated from the original database to allow independent testing before backend integration.
+
+### Testing
+
+Testing was performed locally on Windows using Python 3.14.4 and SQLite 3.50.4.
+
+- Database initialization: Passed.
+- Reinitialization and data preservation: Passed through automated testing.
+- Initial catalog: Verified against expected record counts.
+- Automated database tests: 10 of 10 passed.
+- Test execution time: 0.182 seconds.
+- Test failures: 0.
+- Test errors: 0.
+
+Initial database record counts:
+
+| Table | Expected | Actual |
+|---|---:|---:|
+| categories | 4 | 4 |
+| variants | 25 | 25 |
+| pricing_groups | 5 | 5 |
+| variant_prices | 31 | 31 |
+| products | 0 | 0 |
+| inventory | 0 | 0 |
+
+All automated tests completed successfully. The tests verified database initialization, pricing, referential integrity, category consistency, inventory validation, shared artwork, independent product colors, stock timestamps, schema version protection, and transaction rollback.
+
+The normalized database is ready for backend integration. Full application functionality remains pending.
+### Technical Decisions
+
+- Use integer cents for monetary values.
+- Use composite foreign keys to enforce category consistency.
+- Preserve NULL and zero as distinct inventory states.
+- Store artwork independently of merchandise products.
+- Use SQL triggers to maintain stock shortage timestamps.
+- Use temporary databases for automated tests.
+
+### Remaining Work
+
+Integrate the normalized database with the Flask backend and adapt the existing frontend.
+
+The original application remains unchanged during this implementation stage.
